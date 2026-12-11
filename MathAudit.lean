@@ -29,3 +29,4 @@ public import MathAudit.MomentAndGame
 public import MathAudit.CliffordObstruction
 public import MathAudit.UniformStationary
 public import MathAudit.RationalBinomial
+public import MathAudit.MaskedStationaryComponents

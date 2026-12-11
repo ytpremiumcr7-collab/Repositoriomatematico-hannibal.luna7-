@@ -28,7 +28,7 @@ Los bloques se prueban también juntos mediante [pruebas de composición](Compos
 | §5 | Fórmula cerrada de momentos con entradas arbitrarias y masa exacta de los pesos. | No hay teorema de convergencia con gradientes arbitrarios. |
 | §6 | Equivarianza por reindexación conjunta, incluida la salida, y contraejemplo de posiciones fijas. | Especificar y comprobar un descriptor concreto; la regla general no valida su desempeño. |
 | §7 | Las nueve relaciones de Clifford de las matrices explícitas y la obstrucción para toda cuarta matriz que anticonmute con ellas. | Fijar coeficientes, transformaciones y activación de la GNN. |
-| §8 | Gram simétrico y PSD, balance detallado y equivalencia exacta entre uniforme estacionario, masas iguales y simetría. | Especificar los campos y el paso desde potenciales, si aplica al modelo. |
+| §8 | Gram simétrico y PSD, balance detallado y equivalencia entre uniforme estacionario, masas iguales por componente y simetría, bajo máscara simétrica con masa positiva. | Especificar los campos y el paso desde potenciales, si aplica al modelo. |
 | §9 | Rango a lo sumo uno y caracterización exacta de cancelación por fila y de todas las filas. | Interpretación física de los descriptores y utilidad empírica. |
 | §10 | Razones de probabilidades, orden estricto con contenido fijo el techo exacto y una columna pura que alcanza el mínimo mixto. | No se atribuye eficacia a la formulación. |
 | §11 | B1 y B2 bajo sus condiciones, criterio cuantitativo, y C con gradiente caracterizado en cada punto. | A: [soporte y cancelación formalizados](Interfaces_AI_R64A.md); la [variante por par](Campo_Medio_y_Entropia_por_Par.md) tiene no cancelación caracterizada en filas sin máscara. Falta evidencia empírica de mejora. |
@@ -56,3 +56,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [Tres giros dirigidos](Puentes_Dirigidos.md): Gram simétrico con mezcla lenta, controles de diagnóstico a Gram fijo, y bisección certificada para una fila del mismo tipo de Gram.
 
 [Auditoría integral y comando único de verificación](Auditoria_Integral.md).
+
+[§15: contraste contra azar y contraste emparejado; §8: componentes bajo máscara](Contrastes_y_Componentes.md).

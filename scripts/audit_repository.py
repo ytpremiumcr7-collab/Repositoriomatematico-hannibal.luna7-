@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 ROOT=Path(__file__).resolve().parents[1]
 ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
-DETERMINISTIC=['b2_two_cycle_certificate','ising_plaquette','pca_attention_probe','strict_attention_k4']
+DETERMINISTIC=['b2_two_cycle_certificate','ising_plaquette','pca_attention_probe','strict_attention_k4','section15_cutoffs']
 REPORTS={
     'directed_bridges': 'bridge_',
     'ising_groups_report': 'ising_group_',

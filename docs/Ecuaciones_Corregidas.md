@@ -119,6 +119,8 @@ $$
 
 [Lean: §8: balance detallado y simetría exactamente cuando coinciden las masas](Composicion_Lean.md).
 
+**Con máscara simétrica:** en filas con masa positiva, las leyes estacionarias son proporcionales a la masa de fila dentro de cada componente. La ley uniforme es estacionaria exactamente cuando esa masa es constante por componente, no necesariamente entre componentes. [Demostración y contraejemplo](Contrastes_y_Componentes.md).
+
 ## §9 — R5.5 · Atención con incertidumbre
 
 **Corrección.** El producto exterior tiene rango a lo sumo uno. Si $\Delta p$ es constante, el término se cancela **dentro del softmax de cada fila**, no necesariamente en la matriz. Con $d_k>0$, la distribución en la fila $i$ cambia si y solo si $\Delta x_i\ne0$ y $\Delta p$ no es constante; no se necesita que $\Delta x$ varíe entre filas. La cota de Heisenberg requiere observables conjugados.
@@ -213,7 +215,7 @@ $$
 
 ## §15 — Umbrales pre-registrados
 
-**Corrección.** Se conservan las metas, no se dan por alcanzadas. En una sola muestra de 50, mejoras de 0.02 y 0.05 requieren al menos uno y tres aciertos netos, respectivamente. Solo para 50 ensayos Bernoulli independientes con nulo $p_0=1/2$, el error estándar es 7.07 puntos porcentuales y el umbral unilateral exacto al 5 % es 32 aciertos. Si el nulo es el azar discreto de §1, se usa su $p_0$ en el contraste.
+**Corrección.** Se distinguen dos análisis. **A (contra azar):** el nulo usa la probabilidad base de §1; para 50 Bernoulli i.i.d. al 5 % unilateral, los cortes son 35, 33 y 32 para los tres nulos racionales (y 32 para p=1/2). **B (emparejado):** la comparación usa los aciertos discordantes en las mismas coordenadas. +2 pp y +5 pp equivalen a 1 y 3 aciertos netos; son mínimos de efecto y no cortes de significancia. No se suman al corte A. [Fórmula, cola vacía y extremos de 32/50](Contrastes_y_Componentes.md).
 
 $$
 \begin{aligned}

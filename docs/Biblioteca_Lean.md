@@ -33,6 +33,7 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.CliffordObstruction](../MathAudit/CliffordObstruction.lean) | §7: obstrucción a toda cuarta gamma en la representación dada | [Auditoría integral](Auditoria_Integral.md) |
 | [MathAudit.UniformStationary](../MathAudit/UniformStationary.lean) | §8: uniforme estacionario si y solo si simetría efectiva | [Auditoría integral](Auditoria_Integral.md) |
 | [MathAudit.RationalBinomial](../MathAudit/RationalBinomial.lean) | §15: umbrales exactos para nulos racionales | [Auditoría integral](Auditoria_Integral.md) |
+| [MathAudit.MaskedStationaryComponents](../MathAudit/MaskedStationaryComponents.lean) | §8: clasificación estacionaria con máscara simétrica, por componente | [§15 y §8](Contrastes_y_Componentes.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -60,6 +61,7 @@ lake env lean -DwarningAsError=true tests/StrongerInterfaces.lean
 lake env lean -DwarningAsError=true tests/MonochromaticProposal.lean
 lake env lean -DwarningAsError=true tests/DirectedBridges.lean
 lake env lean -DwarningAsError=true tests/RepositoryStrengthened.lean
+lake env lean -DwarningAsError=true tests/MaskedStationaryComponents.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.
