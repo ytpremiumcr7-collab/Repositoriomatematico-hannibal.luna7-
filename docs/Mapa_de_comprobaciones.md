@@ -48,3 +48,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [Máscara estricta y grupos conectados](Mascara_Estricta_y_Grupos.md): iff exacto sobre claves válidas y criterio de salida; Gibbs preservada por propuestas geométricas simétricas, sin aceleración en el ensayo. Los tamaños grandes de la variante medida usan crecimiento no uniforme.
 
 [Auditoría ampliada](Auditoria_Exhaustiva_Legos.md): reindexación de máscaras y detectabilidad por coordenada; pruebas finitas de conteo, grupos y frontera; comparación Wolff sin campo y control negativo con campo.
+
+[Interfaces más fuertes](Interfaces_Mas_Fuertes.md): corrección exacta de una propuesta reversible bajo otro objetivo, sensibilidad de la salida por covarianza y raíz positiva de B2 sin contracción (única para coeficiente no positivo).

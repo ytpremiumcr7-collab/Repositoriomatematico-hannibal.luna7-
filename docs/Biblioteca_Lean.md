@@ -23,6 +23,9 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.StrictAttention](../MathAudit/StrictAttention.lean) | §11-A: soporte estricto, salida nula y criterio exacto de cambio de salida | [Máscara y grupos](Mascara_Estricta_y_Grupos.md) |
 | [MathAudit.InvolutiveProposal](../MathAudit/InvolutiveProposal.lean) | ▲AI: propuestas simétricas como mezclas de involuciones, composición con Gibbs-MH | [Máscara y grupos](Mascara_Estricta_y_Grupos.md) |
 | [MathAudit.StressInterfaces](../MathAudit/StressInterfaces.lean) | Máscara reindexada, salidas detectables por coordenadas y cancelación de frontera | [Auditoría de composición](Auditoria_Exhaustiva_Legos.md) |
+| [MathAudit.ReversibleTilt](../MathAudit/ReversibleTilt.lean) | MH: reutilizar una propuesta reversible bajo un objetivo inclinado | [Interfaces más fuertes](Interfaces_Mas_Fuertes.md) |
+| [MathAudit.AttentionReadoutCovariance](../MathAudit/AttentionReadoutCovariance.lean) | §11-A: respuesta exacta por covarianza y lectura estrictamente decreciente | [Interfaces más fuertes](Interfaces_Mas_Fuertes.md) |
+| [MathAudit.NegativeTemperatureCoefficient](../MathAudit/NegativeTemperatureCoefficient.lean) | §11-B2: existencia, unicidad para coeficiente no positivo y cota residual | [Interfaces más fuertes](Interfaces_Mas_Fuertes.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -46,6 +49,7 @@ lake env lean -DwarningAsError=true tests/MeanFieldPair.lean
 lake env lean -DwarningAsError=true tests/LegoComposition.lean
 lake env lean -DwarningAsError=true tests/StrictAttention.lean
 lake env lean -DwarningAsError=true tests/StressInterfaces.lean
+lake env lean -DwarningAsError=true tests/StrongerInterfaces.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.

@@ -15,10 +15,11 @@
 #include <vector>
 
 int main(int argc, char** argv) {
-  if(argc!=8) return 2; // L T Kmax seed burn keep trace
+  if(argc!=8 && argc!=9) return 2; // L T Kmax seed burn keep trace [h]
   int L=std::stoi(argv[1]),N=L*L,K=std::stoi(argv[3]),seed=std::stoi(argv[4]);
   int burn=std::stoi(argv[5]),keep=std::stoi(argv[6]);
   double T=std::stod(argv[2]);
+  double h=argc==9 ? std::stod(argv[8]) : 0.;
   bool wolff=K==-1, exact64=K==-2;
   if(exact64 && L!=10) return 2;
   if(L<3 || (!wolff && !exact64 && (K<1 || K>N)) || T<=0 || burn<0 || keep<1) return 2;
@@ -130,7 +131,9 @@ int main(int argc, char** argv) {
         for(int j:adj[i]) if(inside[j]!=stamp) delta+=2*spin[i]*spin[j];
       }
       if(t>=burn) touched+=k;
-      if(wolff || delta<=0 || U(rng)<(delta<=160?accept[delta]:std::exp(-delta/T))){
+      // ΔU=-h ΔM. A Wolff proposal already balances the zero-field interaction.
+      const double de=(wolff?0:delta)-h*dm;
+      if(de<=0 || U(rng)<((h==0 && !wolff && delta<=160)?accept[delta]:std::exp(-de/T))){
         if(t>=burn) { ++moves; accepted_spins+=k; }
         E+=delta; M+=dm;
         for(int i:group) spin[i]=-spin[i];

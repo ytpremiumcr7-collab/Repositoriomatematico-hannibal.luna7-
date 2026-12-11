@@ -19,3 +19,6 @@ public import MathAudit.LegoComposition
 public import MathAudit.StrictAttention
 public import MathAudit.InvolutiveProposal
 public import MathAudit.StressInterfaces
+public import MathAudit.ReversibleTilt
+public import MathAudit.NegativeTemperatureCoefficient
+public import MathAudit.AttentionReadoutCovariance
