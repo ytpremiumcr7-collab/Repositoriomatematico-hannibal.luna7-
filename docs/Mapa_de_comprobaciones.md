@@ -46,3 +46,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [▲AI Ising, propuesta local sesgada y Hastings](Ising_MH_Campo_Medio.md): equilibrio comprobado en la plaqueta; no cumple el criterio de aceleración en 10×10 ni 20×20. Se conserva como control negativo. [Decisiones pendientes por bloque](Definiciones_para_componer.md).
 
 [Máscara estricta y grupos conectados](Mascara_Estricta_y_Grupos.md): iff exacto sobre claves válidas y criterio de salida; Gibbs preservada por propuestas geométricas simétricas, sin aceleración en el ensayo. Los tamaños grandes de la variante medida usan crecimiento no uniforme.
+
+[Auditoría ampliada](Auditoria_Exhaustiva_Legos.md): reindexación de máscaras y detectabilidad por coordenada; pruebas finitas de conteo, grupos y frontera; comparación Wolff sin campo y control negativo con campo.

@@ -18,3 +18,4 @@ public import MathAudit.PairEntropyAttention
 public import MathAudit.LegoComposition
 public import MathAudit.StrictAttention
 public import MathAudit.InvolutiveProposal
+public import MathAudit.StressInterfaces

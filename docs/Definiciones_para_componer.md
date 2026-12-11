@@ -19,3 +19,5 @@ La biblioteca de Fer se revisa como piezas reutilizables: **hueco → pieza → 
 | §13–§14 · Cálculo y física | Para estabilidad numérica: tipo de dato, máscara, tratamiento de NaN/inf y tolerancia frente a referencia. Para una ley física: observables, unidades, dominio y supuestos que la hacen aplicable al modelo. |
 
 Para desbloquear varias piezas en una sola respuesta: **«bloque → entradas → fórmula/regla → qué queda fijo → casos límite → qué se quiere probar o medir»**. No hace falta repetir los teoremas verificados.
+
+[Auditoría ampliada](Auditoria_Exhaustiva_Legos.md): la mezcla exacta local/64 en 10×10 también quedó como control negativo; Wolff sin campo es el control positivo. Si se diseña una variante nueva, compararla contra ambos y no solo contra flip puro.

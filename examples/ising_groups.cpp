@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <numeric>
 #include <random>
 #include <set>
 #include <string>
@@ -18,7 +19,11 @@ int main(int argc, char** argv) {
   int L=std::stoi(argv[1]),N=L*L,K=std::stoi(argv[3]),seed=std::stoi(argv[4]);
   int burn=std::stoi(argv[5]),keep=std::stoi(argv[6]);
   double T=std::stod(argv[2]);
-  if(L<3 || K<1 || K>N || T<=0 || burn<0 || keep<1) return 2;
+  bool wolff=K==-1, exact64=K==-2;
+  if(exact64 && L!=10) return 2;
+  if(L<3 || (!wolff && !exact64 && (K<1 || K>N)) || T<=0 || burn<0 || keep<1) return 2;
+  if(wolff || exact64) K=1;
+  const double bond=-std::expm1(-2/T);
   std::mt19937_64 rng(seed);
   std::uniform_real_distribution<double> U(0.,1.);
   std::uniform_int_distribution<int> sites(0,N-1), sizes(1,K);
@@ -51,7 +56,11 @@ int main(int argc, char** argv) {
     }
     anchored[k].assign(unique.begin(),unique.end());
   }
-  const int per=std::max(1,static_cast<int>(std::lround(2.0*N/(K+1))));
+  const int per=wolff?1:(exact64?static_cast<int>(std::lround(N/4.15)):
+    std::max(1,static_cast<int>(std::lround(2.0*N/(K+1)))));
+  std::vector<int> order(N),member(N),seen(N),queue;
+  std::iota(order.begin(),order.end(),0);
+  int attempt_stamp=0;
   std::array<double,161> accept{}; // slots 0..160 inconsequential above cached range
   for(int i=0;i<=160;++i) accept[i]=std::exp(-i/T);
   long long moves=0,touched=0,accepted_spins=0;
@@ -65,7 +74,36 @@ int main(int argc, char** argv) {
       ++stamp;
       int k=sizes(rng),root=sites(rng);
       group.clear();
-      if(k<=4){
+      if(wolff){
+        group.push_back(root); inside[root]=stamp;
+        for(std::size_t at=0;at<group.size();++at) for(int j:adj[group[at]]){
+          if(inside[j]!=stamp && spin[j]==spin[root] && U(rng)<bond){
+            inside[j]=stamp; group.push_back(j);
+          }
+        }
+        k=static_cast<int>(group.size());
+      } else if(exact64 && U(rng)<.05){
+        k=64;
+        bool found=false;
+        for(int attempt=0;attempt<1024 && !found;++attempt){
+          ++attempt_stamp;
+          for(int a=0;a<k;++a){
+            int b=std::uniform_int_distribution<int>(a,N-1)(rng);
+            std::swap(order[a],order[b]);member[order[a]]=attempt_stamp;
+          }
+          queue.clear();queue.push_back(order[0]);seen[order[0]]=attempt_stamp;
+          for(std::size_t at=0;at<queue.size();++at) for(int j:adj[queue[at]])
+            if(member[j]==attempt_stamp && seen[j]!=attempt_stamp){
+              seen[j]=attempt_stamp;queue.push_back(j);
+            }
+          found=static_cast<int>(queue.size())==k;
+        }
+        if(!found){ // explicit self-loop; never change the proposal by reading spins
+          if(t>=burn) touched+=k; // intended budget; wall includes all attempts
+          continue;
+        }
+        for(int j:queue){group.push_back(j);inside[j]=stamp;}
+      } else if(k<=4){
         const auto& g=anchored[k][std::uniform_int_distribution<std::size_t>(0,anchored[k].size()-1)(rng)];
         for(int i:g){
           int j=((i/L+root/L)%L)*L+(i%L+root%L)%L;
@@ -92,7 +130,7 @@ int main(int argc, char** argv) {
         for(int j:adj[i]) if(inside[j]!=stamp) delta+=2*spin[i]*spin[j];
       }
       if(t>=burn) touched+=k;
-      if(delta<=0 || U(rng)<(delta<=160?accept[delta]:std::exp(-delta/T))){
+      if(wolff || delta<=0 || U(rng)<(delta<=160?accept[delta]:std::exp(-delta/T))){
         if(t>=burn) { ++moves; accepted_spins+=k; }
         E+=delta; M+=dm;
         for(int i:group) spin[i]=-spin[i];
