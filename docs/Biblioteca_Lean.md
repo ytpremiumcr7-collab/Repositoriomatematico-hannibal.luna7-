@@ -11,6 +11,7 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.R64CStationary](../MathAudit/R64CStationary.lean) | R6.4-C: caracterización puntual del gradiente y monotonía en temperatura | [Ecuaciones y verificación](R64C_Estacionariedad.md) |
 | [MathAudit.UniformToroidalReal](../MathAudit/UniformToroidalReal.lean) | §1: radio real, probabilidad exacta y umbral de saturación | [Ecuación con piso](UniformToroidalReal.md) |
 | [MathAudit.AttentionInvariants](../MathAudit/AttentionInvariants.lean) | §6, §9 y §13: reindexación, cancelación y centrado de softmax | [Piezas y cobertura](Mapa_de_comprobaciones.md) |
+| [MathAudit.ResidualGeometry](../MathAudit/ResidualGeometry.lean) | §3: mínimos cuadrados, ortogonalidad y distancia circular | [Ecuaciones y contraejemplos](R33_Residual.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -27,6 +28,7 @@ lake env lean -DwarningAsError=true tests/R64BQuantitative.lean
 lake env lean -DwarningAsError=true tests/R64CStationary.lean
 lake env lean -DwarningAsError=true tests/UniformToroidalReal.lean
 lake env lean -DwarningAsError=true tests/AttentionInvariants.lean
+lake env lean -DwarningAsError=true tests/ResidualGeometry.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.

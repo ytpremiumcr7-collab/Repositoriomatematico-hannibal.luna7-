@@ -21,7 +21,7 @@ La [hoja de ecuaciones](Ecuaciones_Corregidas.md) no es una certificación de to
 | --- | --- | --- |
 | §1 | Conteo, probabilidad racional, centro arbitrario, radio real y umbral de saturación. | Exactitud empírica de un modelo. |
 | §2 | No hay un módulo que formalice estas distribuciones. | Definir la ley y su reducción; no identificar redondeo con gaussiana discreta. |
-| §3 | La referencia distingue la pérdida euclídea del residual modular. | Integrar la demostración del contraejemplo y, por separado, las condiciones del minimizador real. |
+| §3 | [Geometría del residual](R33_Residual.md): separación modular/real, condición exacta del mínimo, unicidad con inyectividad y puntos angulosos de la distancia. | Definir cualquier otro objetivo de modelado; no se afirma una conclusión de recuperación ni de rendimiento. |
 | §4 | Se especificó la convención de ruido y sus hipótesis en la hoja. | Formalizar la recurrencia de varianza; no se ha probado muestreo exacto. |
 | §5 | Se conserva la ecuación de Adam en la hoja. | No hay un teorema de convergencia ni una comprobación de implementación. |
 | §6 | Equivarianza por reindexación conjunta, incluida la salida, y contraejemplo de posiciones fijas. | Especificar y comprobar un descriptor concreto; la regla general no valida su desempeño. |

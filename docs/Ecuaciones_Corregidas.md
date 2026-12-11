@@ -41,7 +41,7 @@ x_{t+1}&=x_t-\eta\nabla L_{\mathrm{eucl}}(x_t)+\sqrt{2\eta T}\,\xi_t,
 \end{aligned}
 $$
 
-Por ejemplo, $A=3$, $x=6$, $b=1$, $q=17$ dan residual modular cero y pérdida euclídea $289$.
+Por ejemplo, $A=3$, $x=6$, $b=1$, $q=17$ dan residual modular cero y pérdida euclídea $289$. [Lean: contraejemplo y condición exacta del mínimo](R33_Residual.md).
 
 ## §4 — SGHMC · Baseline con inercia
 
