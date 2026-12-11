@@ -11,6 +11,8 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.R64CStationary](../MathAudit/R64CStationary.lean) | R6.4-C: caracterización puntual del gradiente y monotonía en temperatura | [Ecuaciones y verificación](R64C_Estacionariedad.md) |
 | [MathAudit.UniformToroidalReal](../MathAudit/UniformToroidalReal.lean) | §1: radio real, probabilidad exacta y umbral de saturación | [Ecuación con piso](UniformToroidalReal.md) |
 
+[Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
+
 Desde la raíz del repositorio, con Elan instalado:
 
 ```sh
