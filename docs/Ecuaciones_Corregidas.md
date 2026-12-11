@@ -81,6 +81,8 @@ P_{ij}&=\operatorname{softmax}_j(z_{ij}),\qquad y_i=\sum_jP_{ij}V_j.
 \end{aligned}
 $$
 
+[Lean: reindexación conjunta de puntuaciones y valores, y contraejemplo del sesgo posicional fijo](Mapa_de_comprobaciones.md).
+
 ## §7 — ▲E · GNN espinorial
 
 **Corrección.** Estas matrices $2\times2$ representan la firma $(+,-,-)$. Repetir $\gamma^0$ como $\gamma^3$ no extiende esa representación a $(+,-,-,-)$: ni el cuadrado ni la anticonmutación requeridos se conservan. Los coeficientes de contracción $c_{uv}^{\mu}$ deben especificarse para fijar el modelo.
@@ -111,12 +113,14 @@ $$
 
 ## §9 — R5.5 · Atención con incertidumbre
 
-**Corrección.** El producto exterior tiene rango a lo sumo uno. Si $\Delta p$ es constante, el término se cancela **dentro del softmax de cada fila**, no necesariamente en la matriz. Para variar la distribución en la fila $i$ se necesita $\Delta x_i\ne0$ y $\Delta p$ no constante; no se necesita que $\Delta x$ varíe entre filas. La cota de Heisenberg requiere observables conjugados.
+**Corrección.** El producto exterior tiene rango a lo sumo uno. Si $\Delta p$ es constante, el término se cancela **dentro del softmax de cada fila**, no necesariamente en la matriz. Con $d_k>0$, la distribución en la fila $i$ cambia si y solo si $\Delta x_i\ne0$ y $\Delta p$ no es constante; no se necesita que $\Delta x$ varíe entre filas. La cota de Heisenberg requiere observables conjugados.
 
 $$
 z_{ij}=\frac{Q_iK_j^\top-\Delta x_i\Delta p_j}{\sqrt{d_k}},
 \qquad P_{ij}=\operatorname{softmax}_j(z_{ij}),\qquad y_i=\sum_jP_{ij}V_j.
 $$
+
+[Lean: caracterización exacta por fila y para todas las filas](Mapa_de_comprobaciones.md).
 
 ## §10 — R4.5 · Energía de Boltzmann y juego mixto
 
@@ -167,6 +171,8 @@ P_i=\frac{\exp(z_i-z_{\max})}{\sum_j\exp(z_j-z_{\max})}.
 $$
 
 [Lean: invariancia por una traslación común](R64C.md).
+
+[Lean: cada exponencial centrada está en $(0,1]$ y el denominador, en $[1,n]$](Mapa_de_comprobaciones.md).
 
 ## §14 — Física base
 

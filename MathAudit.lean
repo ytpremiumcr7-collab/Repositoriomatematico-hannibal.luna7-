@@ -6,3 +6,4 @@ public import MathAudit.UniformToroidal
 public import MathAudit.R64BQuantitative
 public import MathAudit.R64CStationary
 public import MathAudit.UniformToroidalReal
+public import MathAudit.AttentionInvariants
