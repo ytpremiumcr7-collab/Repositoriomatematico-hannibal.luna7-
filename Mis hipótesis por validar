@@ -1,0 +1,286 @@
+Autor de las hipótesis: hannibal.luna7 — כריסטיאן רודריגז. 
+
+## 1. Accuracy y distancia toroidal [C]
+
+Para q entero positivo, n > 0 y tau >= 0, definir representantes por reduccion modular, no por diferencia absoluta sin reducir.
+
+```latex
+r_q(a,b)=(a-b)\bmod q,\qquad 0\le r_q<q
+ d_q(a,b)=\min\{r_q(a,b),q-r_q(a,b)\}
+\mathrm{Acc}(n,\tau)=\frac1n\sum_{i=1}^n\mathbf1[d_q(\hat s_i,s_i)\le\tau]
+P_{\mathrm{uniforme}}(q,\tau)=\frac{\min(q,2\lfloor\tau\rfloor+1)}q
+```
+```text
+r = (a-b) % q
+d_q = min(r, q-r)
+Acc = sum(d_q(s_hat[i],s[i]) <= tau for i in range(n))/n
+P_uniforme = min(q,2*floor(tau)+1)/q
+```
+El azar uniforme debe ser independiente del objetivo. Para tau=q/4, el valor exacto discreto no es necesariamente 1/2: q=16 da 9/16; q=17 da 9/17; q=3329 da 1665/3329. La formula 2*tau/q es la del toro continuo para 0<=tau<=q/2. Evidencia: Q01-Q03.
+
+## 2. Generacion LWE [O/C]
+
+```latex
+A\in\mathbb Z_q^{m\times n},\quad s\in\mathbb Z_q^n,\quad e,b\in\mathbb Z_q^m,\quad b=As+e\pmod q
+X_i\sim\mathcal N(0,\sigma^2),\quad e_i=\operatorname{round}(X_i)\pmod q
+```
+```text
+b = (A*s + e) mod q
+X_i ~ Normal(0, sigma^2)
+e_i = round(X_i) mod q
+```
+La distribucion normal redondeada no es identica a la gaussiana discreta de masa proporcional a exp(-k^2/(2*sigma^2)). Debe declararse cual se usa. El error realizado e y el secreto verdadero son variables latentes; no se deben usar como entradas observadas en una prueba de recuperacion. Evidencia: Q04-Q05.
+
+## 3. R3.3 - Langevin sin inercia [O/C]
+
+Se conserva la identidad euclidiana como control matematico con A, b, e conocidos. Para una funcion diferenciable L definida sobre variables reales, la regla de Langevin es:
+
+```latex
+L_{\mathrm{eucl}}(s)=\|As+e-b\|_2^2
+\nabla L_{\mathrm{eucl}}(s)=2A^T(As+e-b)
+s_{t+1}=s_t-\eta\nabla L(s_t)+\sqrt{2\eta T}\,\xi_t,
+\qquad \xi_t\sim\mathcal N(0,I)
+```
+```text
+L_eucl(s) = norm(A*s + e - b)^2
+grad_L_eucl = 2*A^T*(A*s+e-b)
+s_next = s - eta*grad_L(s) + sqrt(2*eta*T)*xi
+```
+No identificar L_eucl con una perdida global de congruencias: el contraejemplo A=3,s=6,e=0,q=17,b=1 tiene residual modular 0 pero L_eucl=289. La perdida para el problema modular con error desconocido y su tratamiento en los puntos no diferenciables quedan pendientes de mi especificacion . No se presenta una regla de recuperacion de secretos validada. Evidencia: Q06-Q08.
+
+## 4. SGHMC, baseline [C]
+
+Para la convencion de gradiente exacto, friccion adimensional alpha y temperatura T, la escala de ruido del esquema de referencia incluye alpha. La version con gradiente estocastico necesita ademas declarar la covarianza de su ruido.
+
+```latex
+v_{t+1}=(1-\alpha)v_t-\eta\nabla L(s_t)+\sqrt{2\alpha\eta T}\,\xi_t
+s_{t+1}=s_t+v_{t+1}
+```
+```text
+v_next = (1-alpha)*v - eta*grad_L(s) + sqrt(2*alpha*eta*T)*xi
+s_next = s+v_next
+```
+No se afirma muestreo exacto a paso finito. Para el caso libre, Var(v)=2*alpha*eta*T/(1-(1-alpha)^2), si 0<alpha<2. Mi primer esquema sin alpha tiene una varianza distinta. Evidencia Q09-Q10; convencion documentada en la auditoria V1, Chen, Fox y Guestrin (2014).
+
+## 5. Adam [O/C]
+
+```latex
+m_{t+1}=\beta_1m_t+(1-\beta_1)g_t
+v_{t+1}=\beta_2v_t+(1-\beta_2)g_t^{\odot2}
+\hat m_{t+1}=m_{t+1}/(1-\beta_1^{t+1}),\qquad
+\hat v_{t+1}=v_{t+1}/(1-\beta_2^{t+1})
+s_{t+1}=s_t-\eta\frac{\hat m_{t+1}}{\sqrt{\hat v_{t+1}}+\epsilon}
+```
+```text
+m_next = beta1*m+(1-beta1)*g
+v_next = beta2*v+(1-beta2)*g*g
+m_hat = m_next/(1-beta1**(t+1))
+v_hat = v_next/(1-beta2**(t+1))
+s_next = s-eta*m_hat/(sqrt(v_hat)+eps)
+```
+Operaciones elemento a elemento, m0=v0=0, 0<=beta1,beta2<1 y eps>0. Se conserva el algoritmo original. Evidencia Q11.
+
+## 6. AD - Atencion gaussiana [C/O]
+
+Separar el peso escalar P_ij, la contribucion P_ij V_j y la salida agregada y_i. Sea X la matriz de caracteristicas reales disponibles, que puede ser una representacion de A. No identificar las caracteristicas semanticas con secretos desconocidos.
+
+```latex
+Q=XW_Q,\quad K=XW_K,\quad V=XW_V
+z_{ij}^{\mathrm{loc}}=\frac{Q_iK_j^T-\lambda(i-j)^2}{\sqrt{d_k}}
+P_{ij}=\frac{e^{z_{ij}}}{\sum_\ell e^{z_{i\ell}}},\qquad y_i=\sum_jP_{ij}V_j
+z_{ij}^{\mathrm{sem}}=\frac{Q_iK_j^T-\|x_i-x_j\|^2/(2\sigma^2)}{\sqrt{d_k}}
+Y_{\mathrm{dual}}=\operatorname{Concat}(Y_{\lambda_{\mathrm{loc}}},Y_{\lambda=0})W_O
+```
+```text
+Q=X@W_Q; K=X@W_K; V=X@W_V
+z_local[i,j]=(dot(Q[i],K[j])-lam*(i-j)**2)/sqrt(dk)
+z_sem[i,j]=(dot(Q[i],K[j])-norm(x[i]-x[j])**2/(2*sigma**2))/sqrt(dk)
+P=softmax_rows(z); Y=P@V
+Y_dual=concat(Y_local,Y_global)@W_O
+```
+Condiciones dk>0, lambda>=0 y sigma>0. Se conserva el escalado original; si se busca un kernel gaussiano de varianza exactamente sigma^2, se debe decidir si la penalizacion va fuera del escalado. La cabeza global no garantiza uso efectivo de informacion global. Evidencia Q12-Q16. La ventaja permanece abierta.
+
+## 7. E - GNN espinorial [C/P]
+
+La representacion comprobada es 2+1 dimensional con firma (+,-,-); no incluir gamma3=gamma0. Para una contraccion de arista explicita, una opcion de especificacion nueva es usar coeficientes c_uv^mu reales (o fijar un indice mu por arista, como en el control Q19).
+
+```latex
+\gamma^0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+\gamma^1=\begin{pmatrix}0&i\\i&0\end{pmatrix},\quad
+\gamma^2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_2,\qquad \eta=\operatorname{diag}(1,-1,-1)
+h_v^{(l+1)}=\sigma_{\mathbb C}\left(\sum_{u\in\mathcal N(v)}\sum_{\mu=0}^2 c_{uv}^{\mu}\gamma^\mu W_{uv}h_u^{(l)}\right)
+```
+```text
+gamma0=[[1,0],[0,-1]]; gamma1=[[0,1j],[1j,0]]; gamma2=[[0,1],[-1,0]]
+h_next[v]=activation_complex(sum(c[u,v,mu]*gamma[mu]@W[u,v]@h[u] for u in N(v) for mu in range(3)))
+```
+En esta opcion h es un espinor de dos componentes complejas, W es 2x2 y la activacion compleja debe definirse. La contraccion general es propuesta, no prueba de equivariancia. Las nueve identidades Clifford y el ejemplo con mu fijo por arista ya se comprobaron (Q17-Q19).
+
+## 8. P - Atencion de campo (Maxwell) [C]
+
+```latex
+G_{ij}=\vec E_i\cdot\vec E_j+\vec B_i\cdot\vec B_j,
+\quad P_{ij}=\operatorname{softmax}_j(G_{ij}/\sqrt{d_k}),\quad y_i=\sum_jP_{ij}V_j
+\vec B=\nabla\times\vec A,\qquad \vec E=-\nabla\phi-\partial_t\vec A
+```
+```text
+G=E@E.T+B@B.T; P=softmax_rows(G/sqrt(dk)); Y=P@V
+B=curl(A_vec); E=-grad(phi)-dA_vec_dt
+```
+En el caso estatico se recupera E=-grad(phi). Usar escalas compatibles para los campos. Con potenciales suficientemente regulares, div B=0 y curl E+partial_t B=0. No se deducen todas las ecuaciones de Maxwell ni una ventaja de atencion. Evidencia Q20-Q21.
+
+## 9. R5.5 - Incertidumbre y Markov [C/O]
+
+```latex
+z_{ij}=\frac{Q_iK_j^T-\Delta x_i\Delta p_j}{\sqrt{d_k}},\quad
+P_{ij}=\operatorname{softmax}_j(z_{ij}),\quad y_i=\sum_jP_{ij}V_j
+\Delta x_i\ge0,\quad\Delta p_i\ge0,\quad \Delta x_i\Delta p_i\ge\hbar/2
+```
+```text
+z=(Q@K.T-outer(dx,dp))/sqrt(dk)
+P=softmax_rows(z); Y=P@V
+# uncertainty constraint, for actual conjugate variables or a declared surrogate:
+dx[i]*dp[i] >= hbar/2
+```
+La ultima restriccion es fisica solo para pares conjugados y estados apropiados; en una red arbitraria es una restriccion inspirada en fisica. La matriz de penalizacion tiene rango <=1 y se cancela si dp es constante. Una matriz P cuadrada fila-estocastica puede representar una transicion de Markov si se define el espacio de estados y la dinamica; el modelo original no fija una cadena ni su comportamiento temporal. Evidencia Q22-Q23. No se ha comprobado contexto frente a YaRN.
+
+## 10. R4.5 - Energia de Boltzmann y Nash [C/P]
+
+Si el objetivo es preferir cercania, la energia debe ser positiva acá es a definir si es favorecer dispersion, mantener el signo original. La siguiente variante atractiva reproduce la alternativa ya comparada en Q24.
+
+```latex
+E_{ij}=\|x_i-x_j\|^2,\quad \beta=1/(k_BT)>0
+P_{ij}=\operatorname{softmax}_j\left(\frac{Q_iK_j^T-\beta E_{ij}}{\sqrt{d_k}}\right),\quad y_i=\sum_jP_{ij}V_j
+```
+```text
+E[i,j]=norm(x[i]-x[j])**2
+beta=1/(k_B*T)
+P=softmax_rows((Q@K.T-beta*E)/sqrt(dk)); Y=P@V
+```
+El termino max_i min_j P_ij del primero no identifica por si solo un equilibrio de Nash. Si P es una matriz escalar de pago fija y ambas estrategias son distribuciones de probabilidad, una posible formulacion de juego de suma cero (nueva y pendiente) es:
+
+```latex
+\max_{u\in\Delta_m}\min_{v\in\Delta_n}u^T P v
+```
+```text
+value = max_{u in simplex(m)} min_{v in simplex(n)} dot(u,P@v)
+```
+Esto define un juego para P fija, no una actualizacion de energia ni una prueba de convergencia. Para el mecanismo adaptativo faltan las estrategias, restricciones y reglas para E y su optimizacion. Evidencia Q24-Q26 para el signo, degeneracion y no diferenciabilidad primeras.
+
+## 11. R6.4 - Entropia de Shannon [P]
+
+‘Mi primera hipotesis resta H(p_i) a todos los logits de la misma fila. Se demostro que dicho termino se cancela exactamente (Q27 y teoremas r64_row_entropy_cancels y r64_output_cancels en Mathlib).
+
+Sea z_ij la atencion de incertidumbre original antes de introducir entropia. H(p)=-sum_k p_k log(p_k), con 0 log 0=0.
+
+**A. Entropia por clave o por par, dependiente de j (penalizacion no constante):**
+```latex
+z_{ij}=\frac{Q_iK_j^T-\Delta x_i\Delta p_j}{\sqrt{d_k}}
+P_{ij}^{(A)}=\operatorname{softmax}_j\left(z_{ij}-\lambda_H H(p_{ij})\right),\qquad y_i=\sum_jP_{ij}^{(A)}V_j
+```
+```text
+z=(Q@K.T-outer(dx,dp))/sqrt(dk)
+P_A=softmax_rows(z-lambda_H*H_pair); Y_A=P_A@V
+```
+Si H(p_ij) no es constante en la fila y lambda_H>0, las razones entre pesos cambian: P_ij/P_ik=exp(z_ij-z_ik-lambda_H*(H_ij-H_ik)). La definicion y origen de p_ij deben especificarse.
+
+**B. Temperatura dependiente de la entropia:**
+```latex
+T_i=T_0+\lambda_H H(p_i)>0,\qquad P_{ij}^{(B)}=\operatorname{softmax}_j(z_{ij}/T_i)
+```
+```text
+T_i=T0+lambda_H*H(p_i)
+P_B[i,:]=softmax(z[i,:]/T_i)
+```
+Con T0>0 y lambda_H>=0, la temperatura cambia las diferencias relativas de logits cuando no son todas cero.
+
+**C. Regularizacion fuera del softmax:**
+```latex
+\mathcal L_{\mathrm{total}}=\mathcal L_{\mathrm{tarea}}+\lambda_H\sum_i H(P_{i\cdot})
+```
+```text
+L_total=L_task+lambda_H*sum(H(P[i,:]) for i in rows)
+```
+Minimizar con lambda_H>0 favorece menor entropia de las filas; invertir el signo favorece mayor entropia. Esta eleccion requiere definir el objetivo. Ninguna alternativa acredita por si misma una mejora..
+
+## 12. AE - Evolucion por conmutador [P]
+
+El original H_LWE=||As+e-b||^2 es escalar; [M,hI]=0 en cualquier dimension (Q28 y teoremas ae_scalar_commutator y ae_scalar_update). La auditoria previa exige un operador no escalar. No existe en la fuente una definicion operatorial de Holland/Kyber ya validada. El siguiente esquema matricial es una alternativa matematica general, no una implementacion ni una afirmacion de ataque LWE/ML-KEM.
+
+```latex
+H\in\mathbb C^{d\times d},\quad H=H^*,\quad [M,H]=MH-HM
+\frac{dM}{dt}=\frac{i}{\hbar}[H,M]=\frac{-i}{\hbar}[M,H]
+M_{t+\delta}=U^*M_tU,\qquad U=e^{-i\delta H/\hbar}
+```
+```text
+H = Hermitian_matrix(d,d)  # genuinely non-scalar
+comm(M,H)=M@H-H@M
+U=matrix_exp(-1j*delta*H/hbar)
+M_next=U.conj().T@M@U
+```
+Con H fijo durante el paso, la conjugacion conserva espectro y hermiticidad; el paso de Euler original puede alterar espectro, como se comprobo en Q29. Para evolucion no trivial es necesario [M,H]!=0. Ejemplo puramente matricial: M=diag(1,-1), H=[[0,1],[1,0]] tiene conmutador [[0,2],[-2,0]]. Queda pendiente que el autor defina H_LWE operatorial, el componente Holland y el enlace con su modelo.
+
+## 13. Softmax [O/C]
+
+```latex
+P_i=\frac{e^{z_i-z_{\max}}}{\sum_j e^{z_j-z_{\max}}},\qquad z_{\max}=\max_j z_j
+```
+```text
+u=z-max(z); P=exp(u)/sum(exp(u))
+```
+Vector no vacio con logits finitos; si se usan mascaras, al menos una entrada finita. La forma estable equivale algebraicamente al softmax original. Evidencia Q30 y softmax_shift (Mathlib).
+
+## 14. Fisica base [O/C]
+
+traslacion a redes neuronales.
+
+```latex
+E_{\mathrm{borrado}}\ge k_BT\ln2
+ i\hbar\,\partial_t\psi=\hat H\psi
+\Delta x\Delta p\ge\hbar/2
+E_{\mathrm{Hopfield}}=-\frac12\sum_{ij}w_{ij}s_i s_j+\sum_i\theta_i s_i
+P_i=e^{-\beta E_i}/Z,\quad Z=\sum_j e^{-\beta E_j},\quad \beta=1/(k_BT)
+(i\hbar\gamma^\mu\partial_\mu-mc)\psi=0
+P(A\mid B)=P(B\mid A)P(A)/P(B)
+H=-\sum_i p_i\log_2p_i
+```
+```text
+E_erase >= k_B*T*ln(2)
+1j*hbar*dpsi_dt=H_hat@psi
+dx*dp>=hbar/2
+E_hopfield=-0.5*sum(w[i,j]*s[i]*s[j] for i,j)+sum(theta[i]*s[i] for i)
+Z=sum(exp(-beta*E[j]) for j); P[i]=exp(-beta*E[i])/Z
+(1j*hbar*sum(gamma[mu]*d_mu for mu)-m*c)*psi=0
+P_A_given_B=P_B_given_A*P_A/P_B
+H=-sum(p[i]*log2(p[i]) for i if p[i]>0)
+```
+Landauer: borrado ideal de un bit; Heisenberg: pares conjugados y varianzas; Hopfield: descenso para pesos simetricos, diagonal cero y actualizacion asincrona adecuada; Boltzmann: Z positivo finito; Bayes: denominador positivo; Shannon: distribucion normalizada y 0 log 0=0; Dirac: firma, unidades y dimension compatibles. Evidencia Q31-Q38 para controles y ejemplos, no formalizacion universal de todas las leyes.
+
+## 15. Umbrales originales [O]
+
+```latex
+\mathrm{Acc}_{R3.3}(50,q/4)\ge\mathrm{Acc}_{SGHMC}(50,q/4)+0.02
+\mathrm{Acc}_{AD}(50,q/4)\ge\mathrm{Acc}_{\mathrm{transformer}}(50,q/4)+0.05
+\mathrm{TPR}_{E}\ge0.5\quad\land\quad\mathrm{FPR}_{E}\le0.1
+\frac{\mathrm{contexto\ efectivo}_{R5.5}}{\mathrm{contexto\ efectivo}_{YaRN}}\ge1.5
+```
+```text
+Acc_R33 >= Acc_SGHMC+0.02
+Acc_AD >= Acc_transformer+0.05
+TPR_E >= 0.5 and FPR_E <= 0.1
+contexto_R55/contexto_YaRN >= 1.5
+```
+Las comparaciones requieren protocolo, datos, modelos, presupuesto y semillas. Para una sola instancia de 50 coordenadas, el primer incremento exige al menos un acierto neto; el segundo, al menos tres.
+
+## Registro de cambios y alcance
+
+- Correcciones ya sustentadas por pruebas anteriores: distancia y azar discreto; distincion de distribuciones; limite del residual euclidiano; escala de ruido del baseline; agregacion de atencion; Clifford 2+1; campos dependientes del tiempo; signo de energia segun objetivo; cancelacion de entropia y conmutador; softmax estable.
+- Nuevas especificaciones matematicas no ejecutadas en esta entrega: contraccion explicita GNN, juego mixto para pago fijo, tres alternativas R6.4 y esquema de conjugacion AE.
+
+Autor de la hypotesis y comprobaciones 
+
+hannibal.luna7
+כריסטיאן רודריגז
+
+
