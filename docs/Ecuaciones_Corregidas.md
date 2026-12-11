@@ -163,6 +163,8 @@ $$
 
 **Ruta A (definición revisada).** Con soporte válido fijo y logits fijos, restar la entropía de la fila no cambia su distribución, ni siquiera tras varias iteraciones. [Lean: soporte, respaldo uniforme explícito y punto fijo en un paso](Interfaces_AI_R64A.md). Si en cambio se normalizan logits auxiliares sobre canales para cada par consulta–clave, la fila sin máscara cambia exactamente cuando el coeficiente es no nulo y no todas las entropías por clave coinciden. [Lean: caracterización y razones de probabilidades](Campo_Medio_y_Entropia_por_Par.md).
 
+**Máscara estricta.** En la variante por par solo las claves válidas pueden cambiar la distribución. Una fila vacía tiene pesos y salida cero. Aun con valores no constantes, un cambio de pesos no garantiza un cambio de salida: lo decide la suma ponderada de sus diferencias. [Lean y ejemplo de cuatro canales](Mascara_Estricta_y_Grupos.md).
+
 ## §12 — ▲AE · Evolución por conmutador
 
 **Corrección.** Un Hamiltoniano escalar conmuta con toda matriz. Un Hamiltoniano hermitiano no escalar permite, pero no garantiza, una evolución no trivial: para el estado dado se requiere $[H,M]\ne0$ en la derivada inicial.

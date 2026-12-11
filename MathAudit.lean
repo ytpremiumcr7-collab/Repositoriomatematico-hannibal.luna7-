@@ -16,3 +16,5 @@ public import MathAudit.AttentionInterface
 public import MathAudit.MeanFieldEntropy
 public import MathAudit.PairEntropyAttention
 public import MathAudit.LegoComposition
+public import MathAudit.StrictAttention
+public import MathAudit.InvolutiveProposal

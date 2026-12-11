@@ -44,3 +44,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [▲AI campo medio y R6.4-A por par](Campo_Medio_y_Entropia_por_Par.md): derivada y estacionariedad de la entropía de magnetización, regla de la cadena y condición exacta para que la entropía por par cambie la fila.
 
 [▲AI Ising, propuesta local sesgada y Hastings](Ising_MH_Campo_Medio.md): equilibrio comprobado en la plaqueta; no cumple el criterio de aceleración en 10×10 ni 20×20. Se conserva como control negativo. [Decisiones pendientes por bloque](Definiciones_para_componer.md).
+
+[Máscara estricta y grupos conectados](Mascara_Estricta_y_Grupos.md): iff exacto sobre claves válidas y criterio de salida; Gibbs preservada por propuestas geométricas simétricas, sin aceleración en el ensayo. Los tamaños grandes de la variante medida usan crecimiento no uniforme.
