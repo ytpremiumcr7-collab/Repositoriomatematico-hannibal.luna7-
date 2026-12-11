@@ -161,7 +161,7 @@ $$
 
 [Lean: B2](R64B_Cuantitativo.md). Si $T_0>0$ y $\lambda_H\ge0$, la iteración desde $T_0$ converge al menor punto fijo del intervalo invariante **sin** exigir contracción. La contracción da unicidad bajo las condiciones comprobadas. [Lean: C](R64C_Estacionariedad.md). En cada punto el gradiente euclidiano del término por fila se anula exactamente si $\lambda_H=0$ o los logits de esa fila son constantes.
 
-**Ruta A (definición revisada).** Con soporte válido fijo y logits fijos, restar la entropía de la fila no cambia su distribución, ni siquiera tras varias iteraciones. [Lean: soporte, respaldo uniforme explícito y punto fijo en un paso](Interfaces_AI_R64A.md).
+**Ruta A (definición revisada).** Con soporte válido fijo y logits fijos, restar la entropía de la fila no cambia su distribución, ni siquiera tras varias iteraciones. [Lean: soporte, respaldo uniforme explícito y punto fijo en un paso](Interfaces_AI_R64A.md). Si en cambio se normalizan logits auxiliares sobre canales para cada par consulta–clave, la fila sin máscara cambia exactamente cuando el coeficiente es no nulo y no todas las entropías por clave coinciden. [Lean: caracterización y razones de probabilidades](Campo_Medio_y_Entropia_por_Par.md).
 
 ## §12 — ▲AE · Evolución por conmutador
 
