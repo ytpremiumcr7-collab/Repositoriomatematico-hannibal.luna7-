@@ -8,3 +8,6 @@ public import MathAudit.R64CStationary
 public import MathAudit.UniformToroidalReal
 public import MathAudit.AttentionInvariants
 public import MathAudit.ResidualGeometry
+public import MathAudit.FiniteChecks
+public import MathAudit.KernelComposition
+public import MathAudit.AlgebraicChecks

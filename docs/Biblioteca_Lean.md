@@ -12,6 +12,9 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.UniformToroidalReal](../MathAudit/UniformToroidalReal.lean) | §1: radio real, probabilidad exacta y umbral de saturación | [Ecuación con piso](UniformToroidalReal.md) |
 | [MathAudit.AttentionInvariants](../MathAudit/AttentionInvariants.lean) | §6, §9 y §13: reindexación, cancelación y centrado de softmax | [Piezas y cobertura](Mapa_de_comprobaciones.md) |
 | [MathAudit.ResidualGeometry](../MathAudit/ResidualGeometry.lean) | §3: mínimos cuadrados, ortogonalidad y distancia circular | [Ecuaciones y contraejemplos](R33_Residual.md) |
+| [MathAudit.FiniteChecks](../MathAudit/FiniteChecks.lean) | §4, §5 y §15: recurrencias, momentos y cortes exactos | [Bloques y pruebas de composición](Composicion_Lean.md) |
+| [MathAudit.KernelComposition](../MathAudit/KernelComposition.lean) | §8 y §10: Gram, balance detallado y mezclas | [Bloques y pruebas de composición](Composicion_Lean.md) |
+| [MathAudit.AlgebraicChecks](../MathAudit/AlgebraicChecks.lean) | §7, §12 y §14: Clifford, conjugación y Bayes | [Bloques y pruebas de composición](Composicion_Lean.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -29,6 +32,7 @@ lake env lean -DwarningAsError=true tests/R64CStationary.lean
 lake env lean -DwarningAsError=true tests/UniformToroidalReal.lean
 lake env lean -DwarningAsError=true tests/AttentionInvariants.lean
 lake env lean -DwarningAsError=true tests/ResidualGeometry.lean
+lake env lean -DwarningAsError=true tests/Composicion.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.

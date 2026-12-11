@@ -55,6 +55,8 @@ x_{t+1}=x_t+v_{t+1},\\
 \end{aligned}
 $$
 
+[Lean: §4: recurrencia y convergencia de la varianza libre](Composicion_Lean.md).
+
 ## §5 — Adam
 
 **Corrección.** Se conserva la actualización estándar; con $m_0=v_0=0$, $0\le\beta_1,\beta_2<1$ y $\epsilon>0$.
@@ -68,6 +70,8 @@ v_{t+1}=\beta_2v_t+(1-\beta_2)g_t^{\odot2},\\
 x_{t+1}&=x_t-\eta\frac{\hat m_{t+1}}{\sqrt{\hat v_{t+1}}+\epsilon}.
 \end{aligned}
 $$
+
+[Lean: §5: corrección exacta de momentos para entrada constante](Composicion_Lean.md).
 
 ## §6 — ▲AD · Atención gaussiana
 
@@ -98,6 +102,8 @@ c_{uv}^{\mu}\gamma^\mu W_{uv}h_u^{(\ell)}\right).
 \end{aligned}
 $$
 
+[Lean: §7: relaciones de Clifford de las matrices explícitas](Composicion_Lean.md).
+
 ## §8 — ▲P · Atención de campo
 
 **Corrección.** Usando potenciales electromagnéticos, el campo eléctrico incluye $-\partial_t\mathbf A$. El Gram real es simétrico y semidefinido positivo; normalizarlo con softmax por filas no conserva en general su simetría.
@@ -110,6 +116,8 @@ P_{ij}=\operatorname{softmax}_j(G_{ij}/\sqrt{d_k}),\quad y_i=\sum_jP_{ij}V_j,\\
 \mathbf E=-\nabla\phi-\partial_t\mathbf A.
 \end{aligned}
 $$
+
+[Lean: §8: balance detallado y simetría exactamente cuando coinciden las masas](Composicion_Lean.md).
 
 ## §9 — R5.5 · Atención con incertidumbre
 
@@ -134,6 +142,8 @@ P_{ij}&=\operatorname{softmax}_j\!\left((Q_iK_j^\top-\beta E_{ij})/\sqrt{d_k}\ri
 v(P)&=\max_{u\in\Delta_m}\min_{w\in\Delta_n}u^\top Pw.
 \end{aligned}
 $$
+
+[Lean: §10: razón de probabilidades y techo del juego mixto](Composicion_Lean.md).
 
 ## §11 — R6.4 · Entropía y atención
 
@@ -160,6 +170,8 @@ H=H^\ast,\quad [H,M]=HM-MH,\quad
 U=e^{-i\delta H/\hbar},\quad M_{t+\delta}=U^\ast M_tU,\quad
 \dot M=\frac{i}{\hbar}[H,M].
 $$
+
+[Lean: §12: conmutación y conjugación](Composicion_Lean.md).
 
 ## §13 — Softmax estable
 
@@ -188,10 +200,12 @@ E_{\mathrm{Hopfield}}&=-\tfrac12\sum_{ij}w_{ij}s_is_j+\sum_i\theta_i s_i
 P_i&=e^{-\beta E_i}/Z,\qquad Z=\sum_j e^{-\beta E_j}
 &&\text{(}0<Z<\infty\text{)},\\
 (i\hbar\gamma^\mu\partial_\mu-mc)\psi&=0 &&\text{(firma y unidades compatibles)},\\
-P(A\mid B)&=P(B\mid A)P(A)/P(B) &&\text{(}P(B)>0\text{)},\\
+P(A\mid B)&=P(B\mid A)P(A)/P(B) &&\text{(}P(A),P(B)>0\text{ para definir ambos condicionales)},\\
 H_2(p)&=-\sum_i p_i\log_2 p_i &&\text{(}p\text{ normalizada, }0\log_2 0=0\text{)}.
 \end{aligned}
 $$
+
+[Lean: §14: identidad algebraica de Bayes](Composicion_Lean.md).
 
 ## §15 — Umbrales pre-registrados
 
@@ -205,3 +219,5 @@ $$
 \frac{\mathrm{contexto\ efectivo}_{R5.5}}{\mathrm{contexto\ efectivo}_{\mathrm{YaRN}}}&\ge1.5.
 \end{aligned}
 $$
+
+[Lean: umbrales de aciertos y contraste binomial exacto](Composicion_Lean.md).
