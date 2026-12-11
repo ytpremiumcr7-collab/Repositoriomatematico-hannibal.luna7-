@@ -15,3 +15,4 @@ public import MathAudit.GibbsInterface
 public import MathAudit.AttentionInterface
 public import MathAudit.MeanFieldEntropy
 public import MathAudit.PairEntropyAttention
+public import MathAudit.LegoComposition

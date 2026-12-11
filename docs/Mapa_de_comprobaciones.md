@@ -42,3 +42,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [▲AI y nuevas interfaces de las secciones](Interfaces_AI_R64A.md): objetivo de Gibbs finito, verificación en Ising y contraste entre normalizadores centrados y masas originales.
 
 [▲AI campo medio y R6.4-A por par](Campo_Medio_y_Entropia_por_Par.md): derivada y estacionariedad de la entropía de magnetización, regla de la cadena y condición exacta para que la entropía por par cambie la fila.
+
+[▲AI Ising, propuesta local sesgada y Hastings](Ising_MH_Campo_Medio.md): equilibrio comprobado en la plaqueta; no cumple el criterio de aceleración en 10×10 ni 20×20. Se conserva como control negativo. [Decisiones pendientes por bloque](Definiciones_para_componer.md).

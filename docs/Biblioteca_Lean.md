@@ -19,6 +19,7 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.AttentionInterface](../MathAudit/AttentionInterface.lean) | §11-A: máscaras, cancelación y acople de centrado con balance | [Interfaz de atención](Interfaces_AI_R64A.md) |
 | [MathAudit.MeanFieldEntropy](../MathAudit/MeanFieldEntropy.lean) | ▲AI: entropía binaria de magnetización, estacionariedad y regla de la cadena | [Campo medio y atención por par](Campo_Medio_y_Entropia_por_Par.md) |
 | [MathAudit.PairEntropyAttention](../MathAudit/PairEntropyAttention.lean) | §11-A: no cancelación exacta y efecto sobre razones de probabilidades | [Campo medio y atención por par](Campo_Medio_y_Entropia_por_Par.md) |
+| [MathAudit.LegoComposition](../MathAudit/LegoComposition.lean) | §11-A: reindexación general e iff matricial; cota local para MH con sesgos opuestos | [Medición Ising ▲AI](Ising_MH_Campo_Medio.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -39,8 +40,11 @@ lake env lean -DwarningAsError=true tests/ResidualGeometry.lean
 lake env lean -DwarningAsError=true tests/Composicion.lean
 lake env lean -DwarningAsError=true tests/Interfaces.lean
 lake env lean -DwarningAsError=true tests/MeanFieldPair.lean
+lake env lean -DwarningAsError=true tests/LegoComposition.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.
 
 Cada comprobación nueva puede agregarse como un módulo independiente bajo `MathAudit/`, con un informe en `docs/` y su importación en `MathAudit.lean`. No se incluyen archivos de checksum ni productos de compilación.
+
+[Definiciones pendientes para componer nuevos bloques](Definiciones_para_componer.md).
