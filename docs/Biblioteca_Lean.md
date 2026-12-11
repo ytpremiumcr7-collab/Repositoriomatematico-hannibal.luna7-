@@ -28,6 +28,11 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.NegativeTemperatureCoefficient](../MathAudit/NegativeTemperatureCoefficient.lean) | §11-B2: existencia, unicidad para coeficiente no positivo y cota residual | [Interfaces más fuertes](Interfaces_Mas_Fuertes.md) |
 | [MathAudit.MonochromaticProposal](../MathAudit/MonochromaticProposal.lean) | ▲AI: elegibilidad inversa y cociente de conteos para grupos monocromáticos | [Grupos y PCA](Grupos_Monocromaticos_y_PCA.md) |
 | [MathAudit.DirectedBridges](../MathAudit/DirectedBridges.lean) | Gram simétrico no garantiza rapidez; bisección con bracket y ancho certificado | [Tres giros dirigidos](Puentes_Dirigidos.md) |
+| [MathAudit.DiscretePushforward](../MathAudit/DiscretePushforward.lean) | §2: masas por fibra, conservación y composición | [Auditoría integral](Auditoria_Integral.md) |
+| [MathAudit.MomentAndGame](../MathAudit/MomentAndGame.lean) | §5/§10: momentos con entrada variable y columnas minimizadoras | [Auditoría integral](Auditoria_Integral.md) |
+| [MathAudit.CliffordObstruction](../MathAudit/CliffordObstruction.lean) | §7: obstrucción a toda cuarta gamma en la representación dada | [Auditoría integral](Auditoria_Integral.md) |
+| [MathAudit.UniformStationary](../MathAudit/UniformStationary.lean) | §8: uniforme estacionario si y solo si simetría efectiva | [Auditoría integral](Auditoria_Integral.md) |
+| [MathAudit.RationalBinomial](../MathAudit/RationalBinomial.lean) | §15: umbrales exactos para nulos racionales | [Auditoría integral](Auditoria_Integral.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -54,6 +59,7 @@ lake env lean -DwarningAsError=true tests/StressInterfaces.lean
 lake env lean -DwarningAsError=true tests/StrongerInterfaces.lean
 lake env lean -DwarningAsError=true tests/MonochromaticProposal.lean
 lake env lean -DwarningAsError=true tests/DirectedBridges.lean
+lake env lean -DwarningAsError=true tests/RepositoryStrengthened.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.

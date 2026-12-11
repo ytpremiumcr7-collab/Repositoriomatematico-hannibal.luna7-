@@ -24,3 +24,8 @@ public import MathAudit.NegativeTemperatureCoefficient
 public import MathAudit.AttentionReadoutCovariance
 public import MathAudit.MonochromaticProposal
 public import MathAudit.DirectedBridges
+public import MathAudit.DiscretePushforward
+public import MathAudit.MomentAndGame
+public import MathAudit.CliffordObstruction
+public import MathAudit.UniformStationary
+public import MathAudit.RationalBinomial

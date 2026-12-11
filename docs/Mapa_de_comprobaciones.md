@@ -22,20 +22,20 @@ Los bloques se prueban también juntos mediante [pruebas de composición](Compos
 | Sección | Qué está verificado en esta biblioteca | Qué queda fuera o pendiente |
 | --- | --- | --- |
 | §1 | Conteo, probabilidad racional, centro arbitrario, radio real y umbral de saturación. | Exactitud empírica de un modelo. |
-| §2 | No hay un módulo que formalice estas distribuciones. | Definir la ley y su reducción; no identificar redondeo con gaussiana discreta. |
+| §2 | [Plegado de una ley finita por fibras](../MathAudit/DiscretePushforward.lean). No fija la ley concreta. | Definir la ley y su reducción; no identificar redondeo con gaussiana discreta. |
 | §3 | [Geometría del residual](R33_Residual.md): separación modular/real, condición exacta del mínimo, unicidad con inyectividad y puntos angulosos de la distancia. | Definir cualquier otro objetivo de modelado; no se afirma una conclusión de recuperación ni de rendimiento. |
 | §4 | Recurrencia de varianza, fórmula transitoria y límite en el caso libre. | No se ha probado muestreo exacto ni el caso con gradiente. |
-| §5 | Corrección exacta de los momentos bajo entrada constante. | No hay teorema de convergencia con gradientes arbitrarios. |
+| §5 | Fórmula cerrada de momentos con entradas arbitrarias y masa exacta de los pesos. | No hay teorema de convergencia con gradientes arbitrarios. |
 | §6 | Equivarianza por reindexación conjunta, incluida la salida, y contraejemplo de posiciones fijas. | Especificar y comprobar un descriptor concreto; la regla general no valida su desempeño. |
-| §7 | Las nueve relaciones de Clifford de las matrices explícitas y el fallo de la extensión por repetición. | Fijar coeficientes, transformaciones y activación de la GNN. |
-| §8 | Gram simétrico y PSD, balance detallado del softmax y condición exacta de simetría. | Especificar los campos y el paso desde potenciales, si aplica al modelo. |
+| §7 | Las nueve relaciones de Clifford de las matrices explícitas y la obstrucción para toda cuarta matriz que anticonmute con ellas. | Fijar coeficientes, transformaciones y activación de la GNN. |
+| §8 | Gram simétrico y PSD, balance detallado y equivalencia exacta entre uniforme estacionario, masas iguales y simetría. | Especificar los campos y el paso desde potenciales, si aplica al modelo. |
 | §9 | Rango a lo sumo uno y caracterización exacta de cancelación por fila y de todas las filas. | Interpretación física de los descriptores y utilidad empírica. |
-| §10 | Razones de probabilidades, orden estricto con contenido fijo y techo exacto del juego por columnas. | No se atribuye eficacia a la formulación. |
+| §10 | Razones de probabilidades, orden estricto con contenido fijo el techo exacto y una columna pura que alcanza el mínimo mixto. | No se atribuye eficacia a la formulación. |
 | §11 | B1 y B2 bajo sus condiciones, criterio cuantitativo, y C con gradiente caracterizado en cada punto. | A: [soporte y cancelación formalizados](Interfaces_AI_R64A.md); la [variante por par](Campo_Medio_y_Entropia_por_Par.md) tiene no cancelación caracterizada en filas sin máscara. Falta evidencia empírica de mejora. |
 | §12 | Conmutación exacta, contraejemplo no escalar, y preservación de productos, traza y autoadjunción. | Fijar el operador del modelo; falta formalizar su dinámica exponencial. |
 | §13 | Equivalencia exacta del softmax desplazado y cotas de sus exponenciales y denominador. | Precisión y subdesbordamiento de una implementación concreta. |
 | §14 | Bayes algebraico y bloques reutilizables de Gibbs y Clifford. | Las demás leyes físicas conservan sus condiciones: no se han formalizado como leyes de la red. |
-| §15 | Redondeo de mejoras, corte binomial exacto al 5 %: 31 no, 32 sí si el nulo es Bernoulli i.i.d. con p=1/2. | Potencia, dependencia y protocolos empíricos requieren hipótesis adicionales. |
+| §15 | Redondeo de mejoras, cortes binomiales exactos al 5 %: 32 para p=1/2; 35, 33 y 32 para los tres nulos racionales de §1, bajo independencia. | Potencia, dependencia y protocolos empíricos requieren hipótesis adicionales. |
 
 Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionInvariants.lean) con [sus pruebas](../tests/AttentionInvariants.lean). Casos comprobados: un solo logit, coeficiente cero o no nulo, vector de claves constante o no constante, máximos empatados y permutaciones de puntuaciones, valores y consultas. Los teoremas y sus dependencias lógicas se comprueban con Lean 4.36.0 y Mathlib v4.36.0.
 
@@ -54,3 +54,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [Grupos monocromáticos y canales PCA](Grupos_Monocromaticos_y_PCA.md): elegibilidad inversa no implica simetría; corrección por conteos verificada. El piloto PCA está preparado y no sustituye la prueba con activaciones reales.
 
 [Tres giros dirigidos](Puentes_Dirigidos.md): Gram simétrico con mezcla lenta, controles de diagnóstico a Gram fijo, y bisección certificada para una fila del mismo tipo de Gram.
+
+[Auditoría integral y comando único de verificación](Auditoria_Integral.md).
