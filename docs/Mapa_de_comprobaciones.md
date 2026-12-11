@@ -50,3 +50,5 @@ Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionI
 [Auditoría ampliada](Auditoria_Exhaustiva_Legos.md): reindexación de máscaras y detectabilidad por coordenada; pruebas finitas de conteo, grupos y frontera; comparación Wolff sin campo y control negativo con campo.
 
 [Interfaces más fuertes](Interfaces_Mas_Fuertes.md): corrección exacta de una propuesta reversible bajo otro objetivo, sensibilidad de la salida por covarianza y raíz positiva de B2 sin contracción (única para coeficiente no positivo).
+
+[Grupos monocromáticos y canales PCA](Grupos_Monocromaticos_y_PCA.md): elegibilidad inversa no implica simetría; corrección por conteos verificada. El piloto PCA está preparado y no sustituye la prueba con activaciones reales.

@@ -22,3 +22,4 @@ public import MathAudit.StressInterfaces
 public import MathAudit.ReversibleTilt
 public import MathAudit.NegativeTemperatureCoefficient
 public import MathAudit.AttentionReadoutCovariance
+public import MathAudit.MonochromaticProposal
