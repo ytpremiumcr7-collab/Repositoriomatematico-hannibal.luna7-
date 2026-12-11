@@ -15,6 +15,8 @@ Lean 4.36.0 y Mathlib v4.36.0. Los módulos contienen únicamente las afirmacion
 | [MathAudit.FiniteChecks](../MathAudit/FiniteChecks.lean) | §4, §5 y §15: recurrencias, momentos y cortes exactos | [Bloques y pruebas de composición](Composicion_Lean.md) |
 | [MathAudit.KernelComposition](../MathAudit/KernelComposition.lean) | §8 y §10: Gram, balance detallado y mezclas | [Bloques y pruebas de composición](Composicion_Lean.md) |
 | [MathAudit.AlgebraicChecks](../MathAudit/AlgebraicChecks.lean) | §7, §12 y §14: Clifford, conjugación y Bayes | [Bloques y pruebas de composición](Composicion_Lean.md) |
+| [MathAudit.GibbsInterface](../MathAudit/GibbsInterface.lean) | ▲AI: Gibbs finito y núcleo Metropolis–Hastings reversible | [Interfaz y plaqueta Ising](Interfaces_AI_R64A.md) |
+| [MathAudit.AttentionInterface](../MathAudit/AttentionInterface.lean) | §11-A: máscaras, cancelación y acople de centrado con balance | [Interfaz de atención](Interfaces_AI_R64A.md) |
 
 [Referencia limpia de las 15 ecuaciones](Ecuaciones_Corregidas.md). Las secciones con respaldo en la biblioteca enlazan a sus demostraciones; las demás se conservan como referencia matemática.
 
@@ -33,6 +35,7 @@ lake env lean -DwarningAsError=true tests/UniformToroidalReal.lean
 lake env lean -DwarningAsError=true tests/AttentionInvariants.lean
 lake env lean -DwarningAsError=true tests/ResidualGeometry.lean
 lake env lean -DwarningAsError=true tests/Composicion.lean
+lake env lean -DwarningAsError=true tests/Interfaces.lean
 ```
 
 Para importar toda la biblioteca, usa `import MathAudit`. Para usar un módulo individual, importa su nombre tal como aparece en la tabla. Los enunciados de R6.4-C conservan el espacio de nombres `AuditoriaUsuario`.

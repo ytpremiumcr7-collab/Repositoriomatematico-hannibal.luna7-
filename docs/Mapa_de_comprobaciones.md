@@ -31,10 +31,12 @@ Los bloques se prueban también juntos mediante [pruebas de composición](Compos
 | §8 | Gram simétrico y PSD, balance detallado del softmax y condición exacta de simetría. | Especificar los campos y el paso desde potenciales, si aplica al modelo. |
 | §9 | Rango a lo sumo uno y caracterización exacta de cancelación por fila y de todas las filas. | Interpretación física de los descriptores y utilidad empírica. |
 | §10 | Razones de probabilidades, orden estricto con contenido fijo y techo exacto del juego por columnas. | No se atribuye eficacia a la formulación. |
-| §11 | B1 y B2 bajo sus condiciones, criterio cuantitativo, y C con gradiente caracterizado en cada punto. | A: definición operativa de la distribución por par; falta también evidencia empírica de mejora. |
+| §11 | B1 y B2 bajo sus condiciones, criterio cuantitativo, y C con gradiente caracterizado en cada punto. | A: [soporte y cancelación formalizados](Interfaces_AI_R64A.md); una penalización efectiva por clave sería otra definición. Falta evidencia empírica de mejora. |
 | §12 | Conmutación exacta, contraejemplo no escalar, y preservación de productos, traza y autoadjunción. | Fijar el operador del modelo; falta formalizar su dinámica exponencial. |
 | §13 | Equivalencia exacta del softmax desplazado y cotas de sus exponenciales y denominador. | Precisión y subdesbordamiento de una implementación concreta. |
 | §14 | Bayes algebraico y bloques reutilizables de Gibbs y Clifford. | Las demás leyes físicas conservan sus condiciones: no se han formalizado como leyes de la red. |
 | §15 | Redondeo de mejoras, corte binomial exacto al 5 %: 31 no, 32 sí si el nulo es Bernoulli i.i.d. con p=1/2. | Potencia, dependencia y protocolos empíricos requieren hipótesis adicionales. |
 
 Las nuevas piezas se encuentran en [AttentionInvariants](../MathAudit/AttentionInvariants.lean) con [sus pruebas](../tests/AttentionInvariants.lean). Casos comprobados: un solo logit, coeficiente cero o no nulo, vector de claves constante o no constante, máximos empatados y permutaciones de puntuaciones, valores y consultas. Los teoremas y sus dependencias lógicas se comprueban con Lean 4.36.0 y Mathlib v4.36.0.
+
+[▲AI y nuevas interfaces de las secciones](Interfaces_AI_R64A.md): objetivo de Gibbs finito, verificación en Ising y contraste entre normalizadores centrados y masas originales.

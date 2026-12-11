@@ -11,3 +11,5 @@ public import MathAudit.ResidualGeometry
 public import MathAudit.FiniteChecks
 public import MathAudit.KernelComposition
 public import MathAudit.AlgebraicChecks
+public import MathAudit.GibbsInterface
+public import MathAudit.AttentionInterface

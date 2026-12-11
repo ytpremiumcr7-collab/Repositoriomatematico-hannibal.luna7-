@@ -161,6 +161,8 @@ $$
 
 [Lean: B2](R64B_Cuantitativo.md). Si $T_0>0$ y $\lambda_H\ge0$, la iteración desde $T_0$ converge al menor punto fijo del intervalo invariante **sin** exigir contracción. La contracción da unicidad bajo las condiciones comprobadas. [Lean: C](R64C_Estacionariedad.md). En cada punto el gradiente euclidiano del término por fila se anula exactamente si $\lambda_H=0$ o los logits de esa fila son constantes.
 
+**Ruta A (definición revisada).** Con soporte válido fijo y logits fijos, restar la entropía de la fila no cambia su distribución, ni siquiera tras varias iteraciones. [Lean: soporte, respaldo uniforme explícito y punto fijo en un paso](Interfaces_AI_R64A.md).
+
 ## §12 — ▲AE · Evolución por conmutador
 
 **Corrección.** Un Hamiltoniano escalar conmuta con toda matriz. Un Hamiltoniano hermitiano no escalar permite, pero no garantiza, una evolución no trivial: para el estado dado se requiere $[H,M]\ne0$ en la derivada inicial.
