@@ -39,3 +39,29 @@ example : P_B1 binaryLogits 1 1 ≠ softmax (fun i => binaryLogits i / 1) := by
 #print axioms AuditoriaUsuario.r64b_B2_fixed_point_exists_local
 #print axioms AuditoriaUsuario.r64b_B2_unique_positive_fixed_point
 #print axioms AuditoriaUsuario.r64b_B2_fixed_point_upper_bound
+
+-- The one-logit interval is a singleton, with no separate Banach branch needed.
+example (z : Fin 1 → ℝ) (T₀ lamH : ℝ) (k : ℕ) :
+    T_B2_iter z T₀ lamH k = T₀ := by
+  cases k with
+  | zero => rfl
+  | succ k =>
+    simp [T_B2_iter, T_B2_map, T_B1, entropy_softmax_fin_one]
+
+example (z : Fin 1 → ℝ) (T₀ lamH : ℝ) (hT₀ : 0 < T₀) (hlam : 0 ≤ lamH) :
+    ∃ T ∈ Set.Icc T₀ T₀, 0 < T ∧ T_B2_map z T₀ lamH T = T ∧
+      T_B2_converges z T₀ lamH T ∧
+      ∀ U ∈ Set.Icc T₀ T₀, T_B2_map z T₀ lamH U = U → U = T := by
+  have hc : B2ContractOnPositive z lamH := by
+    refine ⟨0, le_rfl, by norm_num, fun a b _ _ => ?_⟩
+    simp [entropy_softmax_fin_one]
+  simpa using r64b_B2_fixed_point_exists_Icc z T₀ lamH hT₀ hlam hc
+
+#print axioms AuditoriaUsuario.entropy_relative_summand_can_be_negative
+#print axioms AuditoriaUsuario.entropy_le_log_n
+#print axioms AuditoriaUsuario.f_B2_mem_Icc
+#print axioms AuditoriaUsuario.f_B2_maps_to_Icc
+#print axioms AuditoriaUsuario.B2_interval_initial_mem
+#print axioms AuditoriaUsuario.T_B2_iter_mem_Icc
+#print axioms AuditoriaUsuario.r64b_B2_fixed_point_exists_Icc_local
+#print axioms AuditoriaUsuario.r64b_B2_fixed_point_exists_Icc

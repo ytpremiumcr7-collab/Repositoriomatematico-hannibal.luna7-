@@ -287,3 +287,120 @@ theorem r64b_B2_fixed_point_upper_bound (z : Fin n → ℝ) (T₀ lamH T : ℝ)
 
 end
 end AuditoriaUsuario
+
+/-! ### B2 on the sharp closed interval -/
+
+namespace AuditoriaUsuario
+noncomputable section
+variable {n : ℕ} [NeZero n]
+
+/-- The terms in the relative-entropy sum need not be individually nonnegative. -/
+theorem entropy_relative_summand_can_be_negative :
+    softmax binaryLogits 0 * log ((2 : ℝ) * softmax binaryLogits 0) < 0 := by
+  rw [binary_softmax_zero]
+  exact mul_neg_of_pos_of_neg (by norm_num) (Real.log_neg (by norm_num) (by norm_num))
+
+/-- The entropy bound for every nonempty dimension, including one logit.
+The individual lower bounds are pᵢ - 1/n, whose sum is zero. -/
+lemma entropy_le_log_n (z : Fin n → ℝ) : entropy (softmax z) ≤ log n := by
+  let p := softmax z
+  have hp (i : Fin n) : 0 < p i := softmax_pos z i
+  have hsum : ∑ i, p i = 1 := softmax_sum z
+  have hn : (0 : ℝ) < n := by exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne n))
+  have hterm (i : Fin n) : p i - 1 / (n : ℝ) ≤ p i * log (n * p i) := by
+    calc
+      p i - 1 / (n : ℝ) = p i * (1 - 1 / (n * p i)) := by
+        field_simp [hn.ne', (hp i).ne']
+      _ ≤ p i * log (n * p i) :=
+        mul_le_mul_of_nonneg_left (log_ge_one_sub_inv _ (mul_pos hn (hp i))) (hp i).le
+  have hzero : ∑ i, (p i - 1 / (n : ℝ)) = 0 := by
+    rw [Finset.sum_sub_distrib, hsum, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+    simp only [nsmul_eq_mul]
+    field_simp [hn.ne']
+    norm_num
+  have hs := Finset.sum_le_sum (fun i _ => hterm i) (s := (Finset.univ : Finset (Fin n)))
+  rw [hzero, ← log_n_sub_entropy_eq_sum p hp hsum] at hs
+  exact sub_nonneg.mp hs
+
+/-- The update lands in the interval; it does not need an interval input for this bound. -/
+lemma f_B2_mem_Icc (z : Fin n → ℝ) (T₀ lamH T : ℝ) (hlam : 0 ≤ lamH) :
+    T_B2_map z T₀ lamH T ∈ Set.Icc T₀ (T₀ + lamH * log n) := by
+  unfold T_B2_map T_B1
+  constructor
+  · change T₀ ≤ T₀ + lamH * entropy (softmax (fun i => z i / T))
+    linarith [mul_nonneg hlam (entropy_nonneg (fun i => z i / T))]
+  · change T₀ + lamH * entropy (softmax (fun i => z i / T)) ≤ _
+    linarith [mul_le_mul_of_nonneg_left (entropy_le_log_n (fun i => z i / T)) hlam]
+
+lemma f_B2_maps_to_Icc (z : Fin n → ℝ) (T₀ lamH : ℝ) (hlam : 0 ≤ lamH) :
+    Set.MapsTo (T_B2_map z T₀ lamH)
+      (Set.Icc T₀ (T₀ + lamH * log n)) (Set.Icc T₀ (T₀ + lamH * log n)) :=
+  fun T _ => f_B2_mem_Icc z T₀ lamH T hlam
+
+lemma B2_interval_initial_mem (T₀ lamH : ℝ) (hlam : 0 ≤ lamH) :
+    T₀ ∈ Set.Icc T₀ (T₀ + lamH * log n) := by
+  have hn : (1 : ℝ) ≤ n := by exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne n))
+  exact ⟨le_rfl, by linarith [mul_nonneg hlam (Real.log_nonneg hn)]⟩
+
+lemma T_B2_iter_mem_Icc (z : Fin n → ℝ) (T₀ lamH : ℝ) (hlam : 0 ≤ lamH) (k : ℕ) :
+    T_B2_iter z T₀ lamH k ∈ Set.Icc T₀ (T₀ + lamH * log n) := by
+  cases k with
+  | zero => exact B2_interval_initial_mem (n := n) T₀ lamH hlam
+  | succ k => exact f_B2_mem_Icc z T₀ lamH (T_B2_iter z T₀ lamH k) hlam
+
+/-- Banach on the sharp interval needs a contractive bound only on that interval. -/
+theorem r64b_B2_fixed_point_exists_Icc_local
+    (z : Fin n → ℝ) (T₀ lamH : ℝ) (hT₀ : 0 < T₀) (hlam : 0 ≤ lamH)
+    (hcontract : ∃ k : ℝ, 0 ≤ k ∧ k < 1 ∧ ∀ a b : ℝ,
+      a ∈ Set.Icc T₀ (T₀ + lamH * log n) → b ∈ Set.Icc T₀ (T₀ + lamH * log n) →
+      |T_B2_map z T₀ lamH a - T_B2_map z T₀ lamH b| ≤ k * |a - b|) :
+    ∃ T ∈ Set.Icc T₀ (T₀ + lamH * log n), 0 < T ∧ T_B2_map z T₀ lamH T = T ∧
+      T_B2_converges z T₀ lamH T ∧
+      ∀ U ∈ Set.Icc T₀ (T₀ + lamH * log n), T_B2_map z T₀ lamH U = U → U = T := by
+  obtain ⟨k, hk₀, hk₁, hk⟩ := hcontract
+  let I : Set ℝ := Set.Icc T₀ (T₀ + lamH * log n)
+  let f := T_B2_map z T₀ lamH
+  let K : ℝ≥0 := ⟨k, hk₀⟩
+  have hmap : Set.MapsTo f I I := f_B2_maps_to_Icc z T₀ lamH hlam
+  have hc : ContractingWith K (hmap.restrict f I I) := by
+    refine ⟨?_, LipschitzWith.of_dist_le_mul (fun a b => ?_)⟩
+    · exact_mod_cast hk₁
+    · change dist (f (a : ℝ)) (f (b : ℝ)) ≤ k * dist (a : ℝ) (b : ℝ)
+      simp only [Real.dist_eq]
+      exact hk _ _ a.property b.property
+  have hcomplete : IsComplete I := isClosed_Icc.isComplete
+  have hinit : T₀ ∈ I := B2_interval_initial_mem (n := n) T₀ lamH hlam
+  obtain ⟨T, hT, hfix, hlim, _⟩ :=
+    hc.exists_fixedPoint' hcomplete hmap (x := T₀) hinit (edist_ne_top _ _)
+  refine ⟨T, hT, hT₀.trans_le hT.1, hfix, ?_, ?_⟩
+  · unfold T_B2_converges
+    rw [show T_B2_iter z T₀ lamH = fun k => f^[k] T₀ from
+      funext (T_B2_iter_eq_iterate z T₀ lamH)]
+    exact hlim
+  · intro U hU hUfix
+    let u : I := ⟨U, hU⟩
+    let t : I := ⟨T, hT⟩
+    have hu : Function.IsFixedPt (hmap.restrict f I I) u := Subtype.ext hUfix
+    have ht : Function.IsFixedPt (hmap.restrict f I I) t := Subtype.ext hfix
+    exact congrArg Subtype.val (hc.fixedPoint_unique' hu ht)
+
+/-- The global positive-temperature bound proposed by the author implies the local one. -/
+theorem r64b_B2_fixed_point_exists_Icc
+    (z : Fin n → ℝ) (T₀ lamH : ℝ) (hT₀ : 0 < T₀) (hlam : 0 ≤ lamH)
+    (hcontract : B2ContractOnPositive z lamH) :
+    ∃ T ∈ Set.Icc T₀ (T₀ + lamH * log n), 0 < T ∧ T_B2_map z T₀ lamH T = T ∧
+      T_B2_converges z T₀ lamH T ∧
+      ∀ U ∈ Set.Icc T₀ (T₀ + lamH * log n), T_B2_map z T₀ lamH U = U → U = T := by
+  obtain ⟨k, hk₀, hk₁, hk⟩ := hcontract
+  refine r64b_B2_fixed_point_exists_Icc_local z T₀ lamH hT₀ hlam
+    ⟨k, hk₀, hk₁, fun a b ha hb => ?_⟩
+  have hd : T_B2_map z T₀ lamH a - T_B2_map z T₀ lamH b =
+      lamH * entropy (softmax (fun i => z i / a)) -
+      lamH * entropy (softmax (fun i => z i / b)) := by
+    unfold T_B2_map T_B1
+    ring
+  rw [hd]
+  exact hk a b (hT₀.trans_le ha.1) (hT₀.trans_le hb.1)
+
+end
+end AuditoriaUsuario
