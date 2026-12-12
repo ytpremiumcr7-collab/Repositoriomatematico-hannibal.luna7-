@@ -5,6 +5,7 @@ hannibal.luna7 כריסטיאן רודריגז
 - [Mapa de las 15 secciones](docs/Mapa_de_comprobaciones.md) y [ecuaciones corregidas](docs/Ecuaciones_Corregidas.md).
 - [Biblioteca y pruebas Lean](docs/Biblioteca_Lean.md).
 - [Auditoría integral y mejoras](docs/Auditoria_Integral.md).
+- Controles nuevos: [selección de raíz B2](docs/B2_Seleccion_de_Raiz.md), [Ising por trayectoria](docs/Ising_Crecimiento_por_Trayectoria.md), [entropía de ofertas](docs/Entropia_de_Ofertas.md) y [Hamming en APUs](docs/APU_Hamming.md).
 
 Con Lean y Mathlib de la versión fijada, Python con NumPy y g++ con C++17:
 
