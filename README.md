@@ -6,6 +6,7 @@ hannibal.luna7 כריסטיאן רודריגז
 - [Biblioteca y pruebas Lean](docs/Biblioteca_Lean.md).
 - [Auditoría integral y mejoras](docs/Auditoria_Integral.md).
 - Controles nuevos: [selección de raíz B2](docs/B2_Seleccion_de_Raiz.md), [Ising por trayectoria](docs/Ising_Crecimiento_por_Trayectoria.md), [entropía de ofertas](docs/Entropia_de_Ofertas.md) y [Hamming en APUs](docs/APU_Hamming.md).
+- [Cero 97M: cierre experimental de §11-A](docs/Cero97_Cierre_11A.md).
 
 Con Lean y Mathlib de la versión fijada, Python con NumPy y g++ con C++17:
 

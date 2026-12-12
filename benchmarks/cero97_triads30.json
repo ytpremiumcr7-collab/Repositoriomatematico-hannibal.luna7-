@@ -1,0 +1,202 @@
+{
+  "protocol": {
+    "torch": "2.10.0+cpu",
+    "device": "cpu",
+    "threads": 4,
+    "steps": 30,
+    "seq": 128,
+    "warmup": 3,
+    "lr": 0.0003,
+    "lr_min": 3e-05,
+    "decay": 0.1,
+    "clip": 1.0,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "native",
+      "entropy",
+      "gaussian"
+    ],
+    "lambda": 0.5,
+    "eval_windows": 32,
+    "micro_batch": 1,
+    "eval_batch": 4,
+    "calibration_tokens": 1024,
+    "data_mode": "SentencePiece BPE 16000 (alternative, not original Cero BPE)",
+    "train_tokens_available": 4427420,
+    "valid_tokens_available": 233895,
+    "batch_schedule": "legacy-shift"
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "arms": {
+        "native": {
+          "nll": 7.8248540938366205,
+          "perplexity": 2502.0210239183593,
+          "initial_nll": 9.824930669972673,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 4.3944690227508545,
+          "median_step_s": 0.6317128304999642
+        },
+        "entropy": {
+          "nll": 7.828513220476452,
+          "perplexity": 2511.1930061889357,
+          "initial_nll": 9.82494002894964,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 4.6108715534210205,
+          "median_step_s": 0.5760582334999071
+        },
+        "gaussian": {
+          "nll": 7.940924734866712,
+          "perplexity": 2809.9577731516492,
+          "initial_nll": 9.82491097226739,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 4.125917434692383,
+          "median_step_s": 0.6720053949998146
+        }
+      },
+      "audit": {
+        "lambda_zero_relative_logits": 4.0671415477053947e-07,
+        "max_random_kv_relative_logits": 8.455517066849939e-07,
+        "future_weight_max": 0.0,
+        "relative_delta_p_l2": 0.038284725627797646,
+        "max_tv": 0.03246335685253143,
+        "max_tv_cap_observed": 0.05077411032467579,
+        "relative_delta_y_l2": 0.01080102927961678,
+        "relative_delta_logits_l2": 0.0017208463360396918,
+        "mean_entropy_witness": 0.003908415212255484,
+        "minimum_resolvable_witness_rows": 126,
+        "parity_and_bounds_pass": true
+      },
+      "gaussian_calibration_sigma": 0.13988369703292847,
+      "entropy_minus_native_nll": 0.003659126639831811,
+      "entropy_minus_gaussian_nll": -0.11241151439025998,
+      "passes_point_gate": false
+    },
+    {
+      "seed": 43,
+      "arms": {
+        "native": {
+          "nll": 7.8222952407668345,
+          "perplexity": 2495.626904036195,
+          "initial_nll": 9.846219543251209,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 4.0545960664749146,
+          "median_step_s": 0.5971128429998771
+        },
+        "entropy": {
+          "nll": 7.930970013607293,
+          "perplexity": 2782.124194378772,
+          "initial_nll": 9.846224680077285,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 4.231170415878296,
+          "median_step_s": 0.737286751000056
+        },
+        "gaussian": {
+          "nll": 7.877753105014563,
+          "perplexity": 2637.938724554668,
+          "initial_nll": 9.84621575626079,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 4.214850187301636,
+          "median_step_s": 0.618255570500196
+        }
+      },
+      "audit": {
+        "lambda_zero_relative_logits": 4.0251308318029e-07,
+        "max_random_kv_relative_logits": 8.194952380340923e-07,
+        "future_weight_max": 0.0,
+        "relative_delta_p_l2": 0.024033995116100597,
+        "max_tv": 0.021019134670495987,
+        "max_tv_cap_observed": 0.05144835040771863,
+        "relative_delta_y_l2": 0.006889652333265335,
+        "relative_delta_logits_l2": 0.0010102405323672461,
+        "mean_entropy_witness": 0.0016977421213904948,
+        "minimum_resolvable_witness_rows": 126,
+        "parity_and_bounds_pass": true
+      },
+      "gaussian_calibration_sigma": 0.22985948622226715,
+      "entropy_minus_native_nll": 0.1086747728404589,
+      "entropy_minus_gaussian_nll": 0.05321690859273076,
+      "passes_point_gate": false
+    },
+    {
+      "seed": 44,
+      "arms": {
+        "native": {
+          "nll": 7.77793139370624,
+          "perplexity": 2387.331260689562,
+          "initial_nll": 9.824587906245142,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 3.851271867752075,
+          "median_step_s": 0.5724443169997357
+        },
+        "entropy": {
+          "nll": 7.777985714375973,
+          "perplexity": 2387.4609456447724,
+          "initial_nll": 9.824573754798621,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 3.8512996435165405,
+          "median_step_s": 0.6008169654999165
+        },
+        "gaussian": {
+          "nll": 7.777817862515803,
+          "perplexity": 2387.0602395145397,
+          "initial_nll": 9.82456444716081,
+          "train_tokens": 3840,
+          "validation_tokens": 4096,
+          "median_grad_norm": 3.851304054260254,
+          "median_step_s": 0.5816327700001693
+        }
+      },
+      "audit": {
+        "lambda_zero_relative_logits": 3.959444582140309e-07,
+        "max_random_kv_relative_logits": 8.170674352922779e-07,
+        "future_weight_max": 0.0,
+        "relative_delta_p_l2": 0.03147889235520489,
+        "max_tv": 0.026711419224739075,
+        "max_tv_cap_observed": 0.02801864934444967,
+        "relative_delta_y_l2": 0.007060804539056022,
+        "relative_delta_logits_l2": 0.0010220267812486707,
+        "mean_entropy_witness": 0.0015905723089433656,
+        "minimum_resolvable_witness_rows": 126,
+        "parity_and_bounds_pass": true
+      },
+      "gaussian_calibration_sigma": 0.19032606482505798,
+      "entropy_minus_native_nll": 5.432066973298788e-05,
+      "entropy_minus_gaussian_nll": 0.0001678518601693213,
+      "passes_point_gate": false
+    }
+  ],
+  "paired_summary": {
+    "native": {
+      "mean_paired_nll_difference": 0.0374627400500079,
+      "relative_geometric_ppl_change_percent": 3.817331407540059,
+      "paired_seed_nll_range": [
+        5.432066973298788e-05,
+        0.1086747728404589
+      ]
+    },
+    "gaussian": {
+      "mean_paired_nll_difference": -0.019675584645786632,
+      "relative_geometric_ppl_change_percent": -1.9483283607203639,
+      "paired_seed_nll_range": [
+        -0.11241151439025998,
+        0.05321690859273076
+      ]
+    }
+  },
+  "point_gate_log_ratio_native": -0.005012541823544286,
+  "note": "ppl ratio effect over seeds is geometric; pilot on fixed held-out windows, not a final test"
+}
