@@ -7,7 +7,6 @@ hannibal.luna7 כריסטיאן רודריגז
 - [Auditoría integral y mejoras](docs/Auditoria_Integral.md).
 - Controles nuevos: [selección de raíz B2](docs/B2_Seleccion_de_Raiz.md), [Ising por trayectoria](docs/Ising_Crecimiento_por_Trayectoria.md), [entropía de ofertas](docs/Entropia_de_Ofertas.md) y [Hamming en APUs](docs/APU_Hamming.md).
 - [Cero 97M: mecanismo §11-A y piloto técnico](docs/Cero97_Cierre_11A.md).
-- [Cero 97M: puertas de lanzamiento de Fase 1](docs/Cero97_Fase1.md).
 
 Con Lean y Mathlib de la versión fijada, Python con NumPy y g++ con C++17:
 

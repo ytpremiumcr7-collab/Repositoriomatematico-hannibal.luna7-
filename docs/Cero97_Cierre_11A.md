@@ -198,5 +198,4 @@ dedicado de kernels. No se publica el ZIP ni datos fila a fila.
 al azar. El piloto verificó que el código entrena y midió el comportamiento de
 30 actualizaciones, no un preentrenamiento lingüístico ni el efecto de la pieza
 durante uno. No se evaluó capacidad de generar español coherente. La condición
-de avance de este piloto no es un veredicto de aprendizaje. Véase
-[los requisitos de Fase 1](Cero97_Fase1.md).
+de avance de este piloto no es un veredicto de aprendizaje.
